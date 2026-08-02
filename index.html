@@ -5,18 +5,57 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>forecastly.</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
-    <input id="location" type="text" placeholder="enter location" />
-    <button id="submit-button" type="submit">Submit</button>
-    <div id="result"></div>
+    <div class="app-container">
 
-    <div id="user-location"></div>
-    <div id="temperature"></div>
-    <div id="humidity"></div>
-    <div id="wind"></div>
-    <div id="feels-like"></div>
+        <header class="app-header">
+            <h1 class="logo">forecastly.</h1>
+            <button id="theme-toggle" class="btn-secondary" type="button">Day mode</button>
+        </header>
+
+        <main class="main-content">
+
+            <form id="search-form" class="search-form">
+                <input id="search-input" type="text" placeholder="Enter location..." required autocomplete="off" />
+                <button type="submit" class="btn-primary">Search</button>
+            </form>
+
+            <div id="status-message" class="status-message"></div>
+
+            <section id="weather-card" class="weather-card hidden">
+                <h2 id="user-location" class="location-title">--</h2>
+                <div id="temperature" class="temp-display">--</div>
+
+                <div class="weather-details-grid">
+                    <div class="detail-item">
+                        <span class="detail-label">Feels Like</span>
+                        <span id="feels-like" class="detail-value">--</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Humidity</span>
+                        <span id="humidity" class="detail-value">--</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Wind</span>
+                        <span id="wind" class="detail-value">--</span>
+                    </div>
+                </div>
+            </section>
+
+            <section class="recent-searches">
+                <h3>Last Searched</h3>
+                <ul id="history-list" class="history-list">
+                </ul>
+            </section>
+        </main>
+
+        <footer class="app-footer">
+            <p>Weather data updates when you search a city.</p>
+        </footer>
+    </div>
 
     <script src="script.js"></script>
 </body>

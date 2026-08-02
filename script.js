@@ -1,19 +1,26 @@
-const locationInput = document.querySelector("#location")
+const searchInput = document.querySelector("#search-input")
 const submitBtn = document.querySelector("#submit-button")
-const result = document.querySelector("#result")
+const searchForm = document.querySelector("#search-form")
+const statusMessage = document.querySelector("#status-message")
 const userLocation = document.querySelector("#user-location")
 const temperature = document.querySelector("#temperature")
 const humidity = document.querySelector("#humidity")
 const wind = document.querySelector("#wind")
 const feelsLike = document.querySelector("#feels-like")
 
-submitBtn.addEventListener("click", (e) => {
+ getWeatherData()
+
+searchForm.addEventListener("submit", (e) => {
     e.preventDefault();
-    const cityName = locationInput.value.trim()
+    const cityName = searchInput.value.trim()
     if (!cityName) {
-        result.textContent = "Enter a location"
+        statusMessage.textContent = "Enter a location"
     }
-    renderWeatherData(cityName)
+    renderDataSetData(cityName)
+})
+
+window.addEventListener("DOMContentLoaded", () => {
+    getWeatherData()
 })
 
 async function getCoordinates(cityName) {
@@ -54,14 +61,33 @@ async function fetchWeather(cityName) {
     return weather;
 }
 
-async function renderWeatherData(cityName) {
+async function renderDataSetData(cityName) {
     const weatherData = await fetchWeather(cityName);
-    userLocation.textContent = `Location : ${cityName}`;
-    temperature.textContent = `Temperature : ${weatherData.current.temperature_2m + weatherData.current_units.temperature_2m}`;
+    renderWeatherData(weatherData, cityName)
+    setWeatherData(weatherData, cityName)
+}
+
+function renderWeatherData(weatherData, cityName) {
+    userLocation.textContent = `${cityName}`;
+    temperature.textContent = `${weatherData.current.temperature_2m + weatherData.current_units.temperature_2m}`;
     humidity.textContent = `Humidity : ${weatherData.current.relative_humidity_2m + weatherData.current_units.relative_humidity_2m}`
     wind.textContent = `Wind : ${weatherData.current.wind_speed_10m + weatherData.current_units.wind_speed_10m}`
-
     // feelsLike.textContent = "";
+}
+
+function setWeatherData(weatherData, cityName) {
+    localStorage.setItem("location", cityName)
+    localStorage.setItem("temperature", weatherData.current.temperature_2m + weatherData.current_units.temperature_2m)
+    localStorage.setItem("humidity", weatherData.current.relative_humidity_2m + weatherData.current_units.relative_humidity_2m)
+    localStorage.setItem("wind", weatherData.current.wind_speed_10m + weatherData.current_units.wind_speed_10m)
+    // feelsLike.textContent = "";
+}
+
+function getWeatherData () {
+    userLocation.textContent = localStorage.getItem("location")
+    temperature.textContent = localStorage.getItem("temperature")
+    humidity.textContent = localStorage.getItem("humidity")
+    wind.textContent = localStorage.getItem("wind")
 }
 
 
