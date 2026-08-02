@@ -1,0 +1,67 @@
+const searchInput = document.querySelector("#search-input")
+const submitBtn = document.querySelector("#submit-button")
+const searchForm = document.querySelector("#search-form")
+const statusMessage = document.querySelector("#status-message")
+const userLocation = document.querySelector("#user-location")
+const temperature = document.querySelector("#temperature")
+const humidity = document.querySelector("#humidity")
+const wind = document.querySelector("#wind")
+const feelsLike = document.querySelector("#feels-like")
+const weatherCard = document.querySelector("#weather-card")
+const loadingCard = document.querySelector("#loading-card")
+const errorCard = document.querySelector("#error-card")
+
+export function renderWeatherData(weatherData, cityName) {
+    showCard("weather")
+
+    const {
+        current: {
+            temperature_2m: temp_curr,
+            relative_humidity_2m: humidity_curr,
+            wind_speed_10m: windSpeed_curr,
+            apparent_temperature: appTemp_curr
+        },
+        current_units: {
+            temperature_2m: temp_unit,
+            relative_humidity_2m: humidity_unit,
+            wind_speed_10m: windSpeed_unit,
+            apparent_temperature: appTemp_unit
+        }
+    } = weatherData;
+
+    userLocation.textContent = `${cityName}`;
+    temperature.textContent = `${temp_curr}${temp_unit}`;
+    humidity.textContent = `${humidity_curr}${humidity_unit}`
+    wind.textContent = `${windSpeed_curr}${windSpeed_unit}`
+    feelsLike.textContent = `${appTemp_curr}${appTemp_unit}`;
+}
+
+export function renderLoadingState() {
+    showCard("loading")
+}
+
+export function renderErrorState(message) {
+    showCard("error")
+    errorCard.innerHTML = ""
+    const errorH2 = document.createElement('h2')
+    errorH2.textContent = message;
+    errorCard.appendChild(errorH2)
+}
+
+function showCard(section) {
+    if (section === "error") {
+        weatherCard.style.display = 'none'
+        loadingCard.style.display = 'none'
+        errorCard.style.display = 'block'
+
+    } else if (section === "loading") {
+        weatherCard.style.display = 'none'
+        loadingCard.style.display = 'block'
+        errorCard.style.display = 'none'
+
+    } else if (section === "weather") {
+        weatherCard.style.display = 'block'
+        loadingCard.style.display = 'none'
+        errorCard.style.display = 'none'
+    }
+}

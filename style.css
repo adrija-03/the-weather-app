@@ -116,6 +116,7 @@ body {
     font-size: 1.75rem;
     font-weight: 600;
     margin-bottom: 8px;
+    text-transform: capitalize;
 }
 
 .temp-display {

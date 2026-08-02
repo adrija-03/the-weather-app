@@ -25,7 +25,7 @@
 
             <div id="status-message" class="status-message"></div>
 
-            <section id="weather-card" class="weather-card hidden">
+            <section id="weather-card" class="weather-card">
                 <h2 id="user-location" class="location-title">--</h2>
                 <div id="temperature" class="temp-display">--</div>
 
@@ -45,6 +45,12 @@
                 </div>
             </section>
 
+            <section id="loading-card" class="loading-card">
+                <h2>Loading</h2>
+            </section>
+
+            <section id="error-card" class="error-card"></section>
+
             <section class="recent-searches">
                 <h3>Last Searched</h3>
                 <ul id="history-list" class="history-list">
@@ -57,7 +63,7 @@
         </footer>
     </div>
 
-    <script src="script.js"></script>
+    <script type='module' src="./js/main.js"></script>
 </body>
 
 </html>
