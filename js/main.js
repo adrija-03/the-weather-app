@@ -1,6 +1,6 @@
-import { fetchWeather } from './api.js'
+import { fetchTime, fetchWeather } from './api.js'
 import { setWeatherData, getWeatherData } from './storage.js'
-import { renderWeatherData, renderLoadingState, renderErrorState } from './ui.js'
+import { renderWeatherData, renderLoadingState, renderErrorState, renderUIBackground } from './ui.js'
 
 const searchForm = document.querySelector("#search-form")
 const searchInput = document.querySelector("#search-input")
@@ -21,13 +21,14 @@ async function renderDataSetData(cityName) {
     renderLoadingState()
     try {
         const weatherData = await fetchWeather(cityName);
-        renderWeatherData(weatherData, cityName)
-        setWeatherData(weatherData, cityName)
+        const timeData = await fetchTime(cityName);
+        renderWeatherData(weatherData, cityName);
+        setWeatherData(weatherData, cityName, timeData);
+        renderUIBackground(timeData, weatherData);
     }
     catch (error) {
         renderErrorState(error.message)
     }
-
 }
 
 

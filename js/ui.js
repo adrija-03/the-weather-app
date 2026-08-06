@@ -4,12 +4,14 @@ const searchForm = document.querySelector("#search-form")
 const statusMessage = document.querySelector("#status-message")
 const userLocation = document.querySelector("#user-location")
 const temperature = document.querySelector("#temperature")
+const weatherType = document.querySelector("#weather-type")
 const humidity = document.querySelector("#humidity")
 const wind = document.querySelector("#wind")
 const feelsLike = document.querySelector("#feels-like")
 const weatherCard = document.querySelector("#weather-card")
 const loadingCard = document.querySelector("#loading-card")
 const errorCard = document.querySelector("#error-card")
+const body = document.querySelector("body")
 
 export function renderWeatherData(weatherData, cityName) {
     showCard("weather")
@@ -19,7 +21,8 @@ export function renderWeatherData(weatherData, cityName) {
             temperature_2m: temp_curr,
             relative_humidity_2m: humidity_curr,
             wind_speed_10m: windSpeed_curr,
-            apparent_temperature: appTemp_curr
+            apparent_temperature: appTemp_curr,
+            weather_code: weather_code,
         },
         current_units: {
             temperature_2m: temp_unit,
@@ -31,6 +34,7 @@ export function renderWeatherData(weatherData, cityName) {
 
     userLocation.textContent = `${cityName}`;
     temperature.textContent = `${temp_curr}${temp_unit}`;
+    weatherType.textContent = `${weather_code}`
     humidity.textContent = `${humidity_curr}${humidity_unit}`
     wind.textContent = `${windSpeed_curr}${windSpeed_unit}`
     feelsLike.textContent = `${appTemp_curr}${appTemp_unit}`;
@@ -63,5 +67,19 @@ function showCard(section) {
         weatherCard.style.display = 'block'
         loadingCard.style.display = 'none'
         errorCard.style.display = 'none'
+    }
+}
+
+export function renderUIBackground(timeData, weatherData) {
+    const sunrise = new Date(weatherData.daily.sunrise[0])
+    const sunset = new Date(weatherData.daily.sunset[0])
+    const current = new Date(timeData.dateTime)
+    console.log("Sunrise : " + sunrise + " :: Sunset : " + sunset + " :: Current : " + current)
+    if(current >= sunrise && current < sunset){
+        body.style.background = "#FFFFFF"
+        return "Sun"
+    } else {
+        body.style.background = "#0f172a"
+        return "Moon"
     }
 }
