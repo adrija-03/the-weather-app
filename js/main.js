@@ -14,6 +14,13 @@ searchForm.addEventListener("submit", (e) => {
         statusMessage.textContent = "Enter a location"
         return
     }
+    //have to polish and fix this
+    let searchHistory = JSON.parse(localStorage.getItem("search-history")) || []
+    if(searchHistory.length >= 5) {
+        searchHistory.pop();
+    }
+    searchHistory.unshift(cityName);
+    localStorage.setItem("search-history", JSON.stringify(searchHistory))
     renderDataSetData(cityName)
 })
 
