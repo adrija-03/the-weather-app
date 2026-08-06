@@ -1,3 +1,5 @@
+import { renderWeatherType } from './ui.js'
+
 const userLocation = document.querySelector("#user-location")
 const temperature = document.querySelector("#temperature")
 const weatherType = document.querySelector("#weather-type")
@@ -31,7 +33,8 @@ export function setWeatherData(weatherData, cityName, timeData) {
         humidity: humidity_curr + humidity_unit,
         wind: windSpeed_curr + windSpeed_unit,
         feelsLike: appTemp_curr + appTemp_unit,
-        weatherType: weather_code,
+        weatherType: renderWeatherType(weather_code)
+        // weatherType: weather_code
     }
     localStorage.setItem("weather", JSON.stringify(weatherInfo))
 

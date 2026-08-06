@@ -32,9 +32,13 @@ export function renderWeatherData(weatherData, cityName) {
         }
     } = weatherData;
 
+    let weatherCode = renderWeatherType(weather_code);
+    console.log(weatherCode)
+
     userLocation.textContent = `${cityName}`;
     temperature.textContent = `${temp_curr}${temp_unit}`;
-    weatherType.textContent = `${weather_code}`
+    weatherType.textContent = `${weatherCode}`
+    // weatherType.textContent = `${weather_code}`;
     humidity.textContent = `${humidity_curr}${humidity_unit}`
     wind.textContent = `${windSpeed_curr}${windSpeed_unit}`
     feelsLike.textContent = `${appTemp_curr}${appTemp_unit}`;
@@ -74,12 +78,34 @@ export function renderUIBackground(timeData, weatherData) {
     const sunrise = new Date(weatherData.daily.sunrise[0])
     const sunset = new Date(weatherData.daily.sunset[0])
     const current = new Date(timeData.dateTime)
-    console.log("Sunrise : " + sunrise + " :: Sunset : " + sunset + " :: Current : " + current)
-    if(current >= sunrise && current < sunset){
+    if (current >= sunrise && current < sunset) {
         body.style.background = "#FFFFFF"
         return "Sun"
     } else {
         body.style.background = "#0f172a"
         return "Moon"
     }
+}
+
+export function renderWeatherType(weatherCode) {
+    const weatherMap = {
+        0: "Clear",
+        1: "Mainly Clear",
+        2: "Partly Cloudy",
+        3: "Cloudy",
+        45: "Fog",
+        61: "Rain",
+        63: "Rain",
+        65: "Heavy Rain",
+        71: "Snow",
+        95: "Thunderstorm",
+    };
+    let background = ""
+
+    if (weatherCode === 0) background = "clear";
+    else if ([1, 2, 3].includes(weatherCode)) background = "cloudy";
+    else if ([61, 63, 65].includes(weatherCode)) background = "rain";
+    else if (weatherCode === 95) background = "storm";
+
+    return background;
 }
