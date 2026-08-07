@@ -34,7 +34,6 @@ export function setWeatherData(weatherData, cityName, timeData) {
         wind: windSpeed_curr + windSpeed_unit,
         feelsLike: appTemp_curr + appTemp_unit,
         weatherType: renderWeatherType(weather_code)
-        // weatherType: weather_code
     }
     localStorage.setItem("weather", JSON.stringify(weatherInfo))
 

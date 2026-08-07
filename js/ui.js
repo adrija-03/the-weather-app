@@ -12,8 +12,10 @@ const weatherCard = document.querySelector("#weather-card")
 const loadingCard = document.querySelector("#loading-card")
 const errorCard = document.querySelector("#error-card")
 const body = document.querySelector("body")
+const historyList = document.querySelector("#history-list")
 
 export function renderWeatherData(weatherData, cityName) {
+    searchInput.textContent = "";
     showCard("weather")
 
     const {
@@ -33,12 +35,10 @@ export function renderWeatherData(weatherData, cityName) {
     } = weatherData;
 
     let weatherCode = renderWeatherType(weather_code);
-    console.log(weatherCode)
 
     userLocation.textContent = `${cityName}`;
     temperature.textContent = `${temp_curr}${temp_unit}`;
-    weatherType.textContent = `${weatherCode}`
-    // weatherType.textContent = `${weather_code}`;
+    weatherType.textContent = `${weatherCode}`;
     humidity.textContent = `${humidity_curr}${humidity_unit}`
     wind.textContent = `${windSpeed_curr}${windSpeed_unit}`
     feelsLike.textContent = `${appTemp_curr}${appTemp_unit}`;
@@ -108,4 +108,30 @@ export function renderWeatherType(weatherCode) {
     else if (weatherCode === 95) background = "storm";
 
     return background;
+}
+
+export function renderLastSearch (cityName) {
+    //getSearchHistory
+    
+    let searchHistory = JSON.parse(localStorage.getItem("search-history")) || []
+console.log(searchHistory)
+    if(!checkForDuplicates(cityName) /** && cityname is valid */) {
+        if(searchHistory.length >= 5) {
+            searchHistory.pop(); 
+        }
+            searchHistory.unshift(cityName);
+            localStorage.setItem("search-history", JSON.stringify(searchHistory))
+            createNewLi(cityName)
+    }
+}
+
+export function createNewLi(items) {
+    const li = document.createElement("li")
+    li.textContent = items
+    historyList.appendChild(li);
+}
+
+function checkForDuplicates(cityName) {
+    let searchHistory = JSON.parse(localStorage.getItem("search-history")) || []
+    return searchHistory.includes(cityName)
 }

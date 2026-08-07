@@ -1,11 +1,19 @@
 import { fetchTime, fetchWeather } from './api.js'
 import { setWeatherData, getWeatherData } from './storage.js'
-import { renderWeatherData, renderLoadingState, renderErrorState, renderUIBackground } from './ui.js'
+import { renderWeatherData, renderLoadingState, renderErrorState, renderUIBackground, renderLastSearch, createNewLi } from './ui.js'
 
 const searchForm = document.querySelector("#search-form")
 const searchInput = document.querySelector("#search-input")
+const statusMessage = document.querySelector("#status-message")
 
 getWeatherData()
+
+window.addEventListener("DOMContentLoaded", () => {
+    let searchHistory = JSON.parse(localStorage.getItem("search-history")) || []
+    for(let items of searchHistory) {
+        createNewLi(items)
+    }
+})
 
 searchForm.addEventListener("submit", (e) => {
     e.preventDefault();
@@ -15,13 +23,8 @@ searchForm.addEventListener("submit", (e) => {
         return
     }
     //have to polish and fix this
-    let searchHistory = JSON.parse(localStorage.getItem("search-history")) || []
-    if(searchHistory.length >= 5) {
-        searchHistory.pop();
-    }
-    searchHistory.unshift(cityName);
-    localStorage.setItem("search-history", JSON.stringify(searchHistory))
     renderDataSetData(cityName)
+    renderLastSearch(cityName)
 })
 
 async function renderDataSetData(cityName) {
