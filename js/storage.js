@@ -22,13 +22,14 @@ export function setWeatherData(weatherData, cityName, timeData) {
         wind: windSpeed_curr + windSpeed_unit,
         feelsLike: appTemp_curr + appTemp_unit,
         weatherType: weather_code,
+        latitude: weatherData.latitude,
+        longitude: weatherData.longitude,
     }
     localStorage.setItem("weather", JSON.stringify(weatherInfo))
 
     const backgroundTheme = {
-        sunrise: new Date(weatherData.daily.sunrise[0]),
-        sunset: new Date(weatherData.daily.sunset[0]),
-        current: new Date(timeData.dateTime),
+        sunrise: weatherData.daily.sunrise[0],
+        sunset: weatherData.daily.sunset[0],
     }
     localStorage.setItem("bgTheme", JSON.stringify(backgroundTheme))
 }

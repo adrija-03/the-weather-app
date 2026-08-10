@@ -56,8 +56,8 @@ function showCard(section) {
     }
 }
 
-export function applyBackground(bgInfo) {
-    const isDay = isDaytime(bgInfo.sunrise, bgInfo.sunset, bgInfo.current)
+export function applyBackground(bgInfo, timeData) {
+    const isDay = isDaytime(bgInfo.sunrise, bgInfo.sunset, timeData.dateTime)
     if(isDay) {
         document.body.classList.add("light-mode")
     } else {
