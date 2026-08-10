@@ -7,10 +7,13 @@ export function getWeatherDescription(weatherCode) {
         71: "Snow", 73: "Snow", 75: "Heavy Snow",
         95: "Thunderstorm", 96: "Thunderstorm"
     };
-    console.log("Util.js : " +weatherCode)
     return weatherMap[weatherCode] ?? "Unknown";
 }
 
 export function isDaytime(sunrise, sunset, current) {
-    return new Date(current) >= new Date(sunrise) && new Date(current) < new Date(sunset);
+    const sunriseTime = new Date(sunrise);
+    const sunsetTime = new Date(sunset);
+    const currentTime = new Date(current);
+
+    return currentTime >= sunriseTime && currentTime < sunsetTime;
 }

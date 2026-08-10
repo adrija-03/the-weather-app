@@ -56,19 +56,6 @@ function showCard(section) {
     }
 }
 
-// export function renderUIBackground(timeData, weatherData) {
-//     const sunrise = new Date(weatherData.daily.sunrise[0])
-//     const sunset = new Date(weatherData.daily.sunset[0])
-//     const current = new Date(timeData.dateTime)
-//     if (current >= sunrise && current < sunset) {
-//         body.style.background = "#FFFFFF"
-//         return "Sun"
-//     } else {
-//         body.style.background = "#0f172a"
-//         return "Moon"
-//     }
-// }
-
 export function applyBackground(bgInfo) {
     body.style.background = isDaytime(bgInfo.sunrise, bgInfo.sunset, bgInfo.current) ? "#FFFFFF" : "#0f172a"
 }
