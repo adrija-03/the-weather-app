@@ -57,7 +57,12 @@ function showCard(section) {
 }
 
 export function applyBackground(bgInfo) {
-    body.style.background = isDaytime(bgInfo.sunrise, bgInfo.sunset, bgInfo.current) ? "#FFFFFF" : "#0f172a"
+    const isDay = isDaytime(bgInfo.sunrise, bgInfo.sunset, bgInfo.current)
+    if(isDay) {
+        document.body.classList.add("light-mode")
+    } else {
+        document.body.classList.remove("light-mode")
+    }
 }
 
 export function createNewLi(items) {
