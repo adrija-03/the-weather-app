@@ -5,6 +5,7 @@ import { renderWeatherFromStorage, renderErrorState, renderLoadingState, applyBa
 const searchForm = document.querySelector("#search-form")
 const searchInput = document.querySelector("#search-input")
 const statusMessage = document.querySelector("#status-message")
+const historyList = document.querySelector("#history-list")
 
 // getWeatherBackgroundData()
 
@@ -24,25 +25,32 @@ window.addEventListener("DOMContentLoaded", () => {
 searchForm.addEventListener("submit", (e) => {
     e.preventDefault();
     const cityName = searchInput.value.trim()
+    searchInput.value = ""
     if (!cityName) {
         statusMessage.textContent = "Enter a location"
         return
     }
-    //have to polish and fix this
     renderDataSetData(cityName)
-    addToHistory(cityName)
+})
+
+historyList.addEventListener("click", (e) => {
+    if (e.target.tagName !== "LI") return
+    renderDataSetData(e.target.textContent)
 })
 
 export function addToHistory (cityName) {
     let searchHistory = getSearches();
 
-    if(!checkForDuplicates(cityName) /** && cityname is valid */) {
+    if(!checkForDuplicates(cityName)) {
         if(searchHistory.length >= 5) {
             searchHistory.pop(); 
         }
             searchHistory.unshift(cityName);
             saveSearch(searchHistory)
-            createNewLi(cityName)
+            historyList.innerHTML = '';
+            searchHistory.forEach(cityName => {
+                createNewLi(cityName)
+            });
     }
 }
 
@@ -58,6 +66,7 @@ async function renderDataSetData(cityName) {
         setWeatherData(weatherData, cityName, timeData);
         renderWeatherFromStorage(getWeatherData());
         applyBackground(getBackgroundData());
+        addToHistory(cityName)
     }
     catch (error) {
         renderErrorState(error.message)

@@ -18,7 +18,7 @@ const historyList = document.querySelector("#history-list")
 
 export function renderWeatherFromStorage(weatherInfo) {
     showCard("weather")
-    userLocation.textContent = weatherInfo.location;
+    userLocation.textContent = `📍${weatherInfo.location}`;
     temperature.textContent = weatherInfo.temperature;
     weatherType.textContent = getWeatherDescription(weatherInfo.weatherType);
     humidity.textContent = weatherInfo.humidity;

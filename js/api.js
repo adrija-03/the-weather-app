@@ -1,6 +1,6 @@
 export async function getCoordinates(cityName) {
 
-    const response = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${cityName}`)
+    const response = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(cityName)}`)
     if (!response.ok) {
         throw new Error("Not able to fetch coordinates")
     }
