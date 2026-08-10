@@ -1,16 +1,4 @@
-import { renderWeatherType } from './ui.js'
-
-const userLocation = document.querySelector("#user-location")
-const temperature = document.querySelector("#temperature")
-const weatherType = document.querySelector("#weather-type")
-const humidity = document.querySelector("#humidity")
-const wind = document.querySelector("#wind")
-const feelsLike = document.querySelector("#feels-like")
-const loadingCard = document.querySelector("#loading-card")
-const body = document.querySelector("body")
-
 export function setWeatherData(weatherData, cityName, timeData) {
-
     const {
         current: {
             temperature_2m: temp_curr,
@@ -33,42 +21,31 @@ export function setWeatherData(weatherData, cityName, timeData) {
         humidity: humidity_curr + humidity_unit,
         wind: windSpeed_curr + windSpeed_unit,
         feelsLike: appTemp_curr + appTemp_unit,
-        weatherType: renderWeatherType(weather_code)
+        weatherType: weather_code,
     }
     localStorage.setItem("weather", JSON.stringify(weatherInfo))
 
-    const sunrise = new Date(weatherData.daily.sunrise[0])
-    const sunset = new Date(weatherData.daily.sunset[0])
-    const current = new Date(timeData.dateTime)
-
     const backgroundTheme = {
-        sunrise: sunrise,
-        sunset: sunset,
-        current: current,
+        sunrise: new Date(weatherData.daily.sunrise[0]),
+        sunset: new Date(weatherData.daily.sunset[0]),
+        current: new Date(timeData.dateTime),
     }
     localStorage.setItem("bgTheme", JSON.stringify(backgroundTheme))
 }
 
 export function getWeatherData() {
-    const weatherInfo = JSON.parse(localStorage.getItem("weather")) || {}
-    const bgInfo = JSON.parse(localStorage.getItem("bgTheme")) || {}
+    return JSON.parse(localStorage.getItem("weather")) || {}
+}
 
-    userLocation.textContent = weatherInfo.location
-    temperature.textContent = weatherInfo.temperature
-    humidity.textContent = weatherInfo.humidity
-    wind.textContent = weatherInfo.wind
-    feelsLike.textContent = weatherInfo.feelsLike
-    loadingCard.style.display = 'none'
-    weatherType.textContent = weatherInfo.weatherType
+export function getBackgroundData() {
+    return JSON.parse(localStorage.getItem("bgTheme")) || {}
+}
 
-    const sunrise = new Date(bgInfo.sunrise);
-    const sunset = new Date(bgInfo.sunset);
-    const current = new Date(bgInfo.current);
-    if (current >= sunrise && current < sunset) {
-        body.style.background = "#FFFFFF"
-        return "Sun"
-    } else {
-        body.style.background = "#0f172a"
-        return "Moon"
-    }
+export function saveSearch(searchHistory) {
+    localStorage.setItem("search-history", JSON.stringify(searchHistory))
+}
+
+export function getSearches() {
+    let searchHistory = JSON.parse(localStorage.getItem("search-history")) || []
+    return searchHistory;
 }

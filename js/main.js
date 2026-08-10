@@ -1,15 +1,21 @@
-import { fetchTime, fetchWeather } from './api.js'
-import { setWeatherData, getWeatherData } from './storage.js'
-import { renderWeatherData, renderLoadingState, renderErrorState, renderUIBackground, renderLastSearch, createNewLi } from './ui.js'
+import { fetchWeather } from './api.js'
+import { setWeatherData, getWeatherData, getBackgroundData, saveSearch, getSearches } from './storage.js'
+import { renderWeatherFromStorage, renderErrorState, renderLoadingState, applyBackground, createNewLi } from './ui.js'
 
 const searchForm = document.querySelector("#search-form")
 const searchInput = document.querySelector("#search-input")
 const statusMessage = document.querySelector("#status-message")
 
-getWeatherData()
+// getWeatherBackgroundData()
 
 window.addEventListener("DOMContentLoaded", () => {
-    let searchHistory = JSON.parse(localStorage.getItem("search-history")) || []
+    const weatherInfo = getWeatherData()
+    if (weatherInfo.location) {
+        renderWeatherFromStorage(weatherInfo)
+        applyBackground(getBackgroundData())
+    }
+
+    let searchHistory = getSearches()
     for(let items of searchHistory) {
         createNewLi(items)
     }
@@ -24,17 +30,34 @@ searchForm.addEventListener("submit", (e) => {
     }
     //have to polish and fix this
     renderDataSetData(cityName)
-    renderLastSearch(cityName)
+    addToHistory(cityName)
 })
+
+export function addToHistory (cityName) {
+    let searchHistory = getSearches();
+
+    if(!checkForDuplicates(cityName) /** && cityname is valid */) {
+        if(searchHistory.length >= 5) {
+            searchHistory.pop(); 
+        }
+            searchHistory.unshift(cityName);
+            saveSearch(searchHistory)
+            createNewLi(cityName)
+    }
+}
+
+function checkForDuplicates(cityName) {
+    let searchHistory = JSON.parse(localStorage.getItem("search-history")) || []
+    return searchHistory.includes(cityName)
+}
 
 async function renderDataSetData(cityName) {
     renderLoadingState()
     try {
-        const weatherData = await fetchWeather(cityName);
-        const timeData = await fetchTime(cityName);
-        renderWeatherData(weatherData, cityName);
+        const { weatherData, timeData } = await fetchWeather(cityName);
         setWeatherData(weatherData, cityName, timeData);
-        renderUIBackground(timeData, weatherData);
+        renderWeatherFromStorage(getWeatherData());
+        applyBackground(getBackgroundData());
     }
     catch (error) {
         renderErrorState(error.message)

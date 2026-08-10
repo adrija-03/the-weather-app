@@ -18,30 +18,33 @@ export async function getWeather(latitude, longitude) {
     return data;
 }
 
-export async function fetchWeather(cityName) {
-    const coordinates = await getCoordinates(cityName)
-    if (!coordinates.results?.length) {
-        throw new Error("City not found");
-    }
-    const weather = await getWeather(coordinates.results[0].latitude, coordinates.results[0].longitude)
-    return weather;
-}
-
-export async function fetchTime(cityName) {
-    const coordinates = await getCoordinates(cityName)
-    if (!coordinates.results?.length) {
-        throw new Error("City not found");
-    }
-    const timeZone = await getTimeZone(coordinates.results[0].latitude, coordinates.results[0].longitude)
-    return timeZone;
-}
-
 export async function getTimeZone(latitude, longitude) {
-    try{
         const response = await fetch(`https://timeapi.io/api/Time/current/coordinate?latitude=${latitude}&longitude=${longitude}`)
+        if(!response.ok) {
+            throw new Error("Not able to fetch time")
+        }
         const data = await response.json();
         return data;
-    } catch(error) {
-        console.log(error.message)
-    }
 }
+
+export async function fetchWeather(cityName) {
+    const coordinates = await getCoordinates(cityName)
+
+    if (!coordinates.results?.length) {
+        throw new Error("City not found");
+    }
+
+    const latitude = coordinates.results[0].latitude;
+    const longitude = coordinates.results[0].longitude;
+
+    const [weatherData, timeData] = await Promise.all([
+        getWeather(latitude, longitude),
+        getTimeZone(latitude, longitude)
+    ]);
+
+    return {
+        weatherData, 
+        timeData
+    };
+}
+
